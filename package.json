@@ -1,0 +1,29 @@
+{
+  "name": "awen-test-single-pkg",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FE+BE single package.json repro that makes AWEN build-agent misdetect root as frontend (ARTIFACT_MISSING)",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "vite",
+    "build": "vite build",
+    "start": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "express": "^4.21.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^5.4.11",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
