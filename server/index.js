@@ -8,7 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = Number(process.env.APP_PORT || process.env.PORT || 3000);
+const PORT = Number(process.env.APP_PORT || process.env.PORT || 80);
 
 app.get("/health", (_req, res) => {
   res.json({ ok: true, service: "awen-test-single-pkg" });
